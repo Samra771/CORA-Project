@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GCN Cora Explorer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>GCN Cora Explorer</h1>
+  <div class="status"><span class="dot" id="dot"></span><span id="statusText">Checking API…</span></div>
+</header>
+<main>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-tab="cora">Cora nodes</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="custom">Custom graph</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="info">Model info</button>
+  </div>
+
+  <section id="cora">
+    <div class="panel">
+      <h2>Classify papers from the Cora dataset</h2>
+      <label for="idx">Node indices (comma separated, ranges like 10-15 allowed; 0 to 2707)</label>
+      <input id="idx" value="0, 1, 2, 100-102">
+      <div class="row">
+        <button class="btn" id="runCora">Predict</button>
+        <button class="btn ghost" id="rndCora">Pick 5 random nodes</button>
+      </div>
+      <div id="coraMsg"></div>
+    </div>
+    <div id="coraOut"></div>
+  </section>
+
+  <section id="custom" hidden>
+    <div class="panel">
+      <h2>Classify your own graph</h2>
+      <div class="two">
+        <div>
+          <label for="nf">node_features: one row per node, 1433 numbers each</label>
+          <textarea id="nf" placeholder="[[0,1,0,...], [1,0,0,...]]"></textarea>
+        </div>
+        <div>
+          <label for="ei">edge_indices (optional): [[sources],[targets]]. Empty means self-loops only.</label>
+          <textarea id="ei" placeholder="[[0,1],[1,0]]"></textarea>
+        </div>
+      </div>
+      <div class="row">
+        <label for="nn" style="margin:0">Nodes</label>
+        <input id="nn" type="number" min="1" max="50" value="4" style="width:80px">
+        <button class="btn ghost" id="gen">Generate random sample</button>
+        <button class="btn ghost" id="upl">Load JSON file</button>
+        <input id="file" type="file" accept=".json" hidden>
+        <button class="btn" id="runCustom">Predict</button>
+      </div>
+      <div id="customMsg"></div>
+    </div>
+    <div id="customOut"></div>
+  </section>
+
+  <section id="info" hidden>
+    <div class="panel"><h2>Model</h2><div class="chips" id="infoChips"></div>
+      <h2>Classes</h2><div class="legend" id="legend"></div></div>
+    <div class="two">
+      <div class="panel"><h2>Inputs</h2><pre id="inputs">Loading…</pre></div>
+      <div class="panel"><h2>Outputs</h2><pre id="outputs">Loading…</pre></div>
+    </div>
+  </section>
+</main>
+
+<script src="app.js" defer></script>
+</body>
+</html>
