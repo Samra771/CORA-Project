@@ -26,7 +26,7 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-DEFAULT_API = "https://cora-project.onrender.com"
+DEFAULT_API = "http://127.0.0.1:8000"
 FEATURE_DIM = 1433
 NUM_CORA_NODES = 2708
 
