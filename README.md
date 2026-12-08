@@ -4,9 +4,18 @@ An end-to-end deep learning application for node classification on the Cora cita
 
 The project integrates PyTorch Geometric, ONNX Runtime, FastAPI, and Streamlit to deliver an interactive graph machine learning application deployed on the cloud.
 
-## 🚀 Live Demo
 
-**[Launch Cora GCN Explorer](https://cora-project-2uqq9sbrw96wk2cnggs5aw.streamlit.app/)**
+## 🚀 Live Demo & API
+
+- **Interactive Web Application:** [Cora GCN Explorer](https://cora-project-2uqq9sbrw96wk2cnggs5aw.streamlit.app/)
+- **Backend API:** [FastAPI on Render](https://cora-project-p6f6.onrender.com/)
+- **Interactive API Documentation:** [Swagger UI](https://cora-project-p6f6.onrender.com/docs)
+- **API Health Check:** [Check Backend Status](https://cora-project-p6f6.onrender.com/health)
+- **Model Information:** [GCN Model Metadata](https://cora-project-p6f6.onrender.com/info)
+
+> Note: The backend is hosted on Render's free tier and may
+> experience a cold-start delay after periods of inactivity.
+
 
 ## Project Overview
 
